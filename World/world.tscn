@@ -1,0 +1,69 @@
+[gd_scene load_steps=14 format=3 uid="uid://04tr08loe4ha"]
+
+[ext_resource type="PackedScene" uid="uid://b3k2naauf4nj3" path="res://Player/player.tscn" id="1_noarx"]
+[ext_resource type="Script" uid="uid://b5ke53r5db54f" path="res://World/world.gd" id="1_w47uh"]
+[ext_resource type="PackedScene" uid="uid://bellfevo8gm15" path="res://World/mesh_files/test_level.glb" id="2_noarx"]
+[ext_resource type="Script" uid="uid://b230g5ro4h0bw" path="res://World/world_material.gd" id="3_3f78f"]
+[ext_resource type="AudioStream" uid="uid://c5i6l7kny3qy5" path="res://World/audio/music_files/temple.mp3" id="3_a0tk4"]
+[ext_resource type="AudioStream" uid="uid://clu56jy00ndih" path="res://World/audio/stone_step_sounds.tres" id="4_k8do8"]
+[ext_resource type="AudioStream" uid="uid://cyr41775w5bpr" path="res://World/audio/wood_step_sounds.tres" id="5_oe8m4"]
+[ext_resource type="AudioStream" uid="uid://brj3rgkxr6q6w" path="res://World/audio/sand_step_sounds.tres" id="6_w47uh"]
+[ext_resource type="AudioStream" uid="uid://2ajqjwpljrwi" path="res://World/audio/dirt_step_sounds.tres" id="7_lo5ox"]
+[ext_resource type="AudioStream" uid="uid://ckdbrsoeip1vu" path="res://World/audio/grass_step_sounds.tres" id="8_h2aik"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+sky_top_color = Color(0.231145, 0.466634, 0.67203, 1)
+sky_horizon_color = Color(0.704986, 0.753408, 0.792628, 1)
+ground_bottom_color = Color(0.293635, 0.251835, 0.203321, 1)
+ground_horizon_color = Color(0.704986, 0.753408, 0.792628, 1)
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+tonemap_mode = 2
+
+[node name="World" type="Node3D"]
+script = ExtResource("1_w47uh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_a0tk4")
+
+[node name="Player" parent="." instance=ExtResource("1_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="TestLevel" parent="." instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 3)
+
+[node name="StaticBody3D" parent="TestLevel/level" index="0"]
+script = ExtResource("3_3f78f")
+footstep_sound = ExtResource("4_k8do8")
+
+[node name="StaticBody3D" parent="TestLevel/wood" index="0"]
+script = ExtResource("3_3f78f")
+footstep_sound = ExtResource("5_oe8m4")
+
+[node name="StaticBody3D" parent="TestLevel/snow" index="0"]
+script = ExtResource("3_3f78f")
+footstep_sound = ExtResource("6_w47uh")
+
+[node name="StaticBody3D" parent="TestLevel/grass" index="0"]
+script = ExtResource("3_3f78f")
+footstep_sound = ExtResource("8_h2aik")
+
+[node name="StaticBody3D" parent="TestLevel/dirt" index="0"]
+script = ExtResource("3_3f78f")
+footstep_sound = ExtResource("7_lo5ox")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_a0tk4")
+autoplay = true
+bus = &"Music"
+
+[editable path="TestLevel"]
