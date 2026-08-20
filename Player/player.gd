@@ -24,6 +24,7 @@ class State:
 	static var direction : Vector3
 	static var current_speed : float
 	static var lean := 0.0
+	static var timer : SceneTreeTimer
 
 	static func process_input() -> void:
 		var input2d := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
@@ -47,7 +48,6 @@ class State:
 
 	static func update(delta : float) -> void:
 		process_input()
-		move_direction()
 		state.update(delta)
 		player.move_and_slide()
 
@@ -56,13 +56,18 @@ class Falling extends State:
 	static func update(delta : float) -> void:
 		player.animation_tree.set(&"parameters/movement/transition_request", &"fall")
 		player.velocity += player.get_gravity() * delta
+		if not timer: timer = player.get_tree().create_timer(1.0)
 		# Check state
-		if player.is_on_floor(): state = Landing
+		if player.is_on_floor():
+			if not timer.time_left: state = Landing; print("fall -> land")
+			else: state = Idling; print("fall -> idle")
+			timer = null
 
 
 class Idling extends State:
 	static func update(delta : float) -> void:
 		player.animation_tree.set(&"parameters/movement/transition_request", &"idle")
+		move_direction()
 		# Check state
 		if not player.is_on_floor(): state = Falling
 		elif Input.is_action_just_pressed(&"move_jump"): state = Jumping
@@ -72,6 +77,7 @@ class Idling extends State:
 class Jumping extends State:
 	static func update(delta : float) -> void:
 		player.velocity.y = JUMP_VELOCITY
+		move_direction()
 		# Check state
 		if not player.is_on_floor(): state = Falling
 
@@ -79,8 +85,12 @@ class Jumping extends State:
 class Landing extends State:
 	static func update(delta : float) -> void:
 		player.animation_tree.set(&"parameters/movement/transition_request", &"land")
+		if not timer: timer = player.get_tree().create_timer(0.7)
+		player.velocity = Vector3.ZERO
 		# Check state
-		state = Idling
+		if not timer.time_left:
+			state = Idling
+			timer = null
 
 
 class Running extends State:
@@ -89,6 +99,7 @@ class Running extends State:
 		var new_lean := direction.dot(player.global_basis.x * 2.0)
 		lean = lerpf(lean, new_lean, 0.3)
 		player.animation_tree.set(&"parameters/run_lean/add_amount", lean)
+		move_direction()
 		# Check state
 		if not player.is_on_floor(): state = Falling
 		elif Input.is_action_just_pressed(&"move_jump"): state = Jumping
@@ -100,6 +111,7 @@ class Walking extends State:
 		player.animation_tree.set(&"parameters/movement/transition_request", &"walk")
 		var walk_speed := lerpf(0.19, 1.75, current_speed / MAX_WALK_SPEED)
 		player.animation_tree.set(&"parameters/walk_speed/scale", walk_speed)
+		move_direction()
 		# Check state
 		if not player.is_on_floor(): state = Falling
 		elif Input.is_action_just_pressed(&"move_jump"): state = Jumping
