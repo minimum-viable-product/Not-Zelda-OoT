@@ -58,6 +58,7 @@ animation = &"freehand_walk"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i3pqv"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_i3pqv"]
+graph_offset = Vector2(-310.549, 181.932)
 nodes/fall/node = SubResource("AnimationNodeAnimation_sweqy")
 nodes/fall/position = Vector2(-220, 240)
 nodes/idle/node = SubResource("AnimationNodeAnimation_i3pqv")
@@ -103,39 +104,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.3, 3.4)
 
 [node name="Mesh" parent="." instance=ExtResource("2_onrkg")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
-
-[node name="Skeleton3D" parent="Mesh/HeroRig_export" index="0"]
-bones/0/position = Vector3(0.00476104, 1.10894, 0.00159651)
-bones/0/rotation = Quaternion(1, 5.05692e-15, 1.06581e-14, 6.16095e-08)
-bones/1/rotation = Quaternion(0.72805, -0.0206972, -0.0205176, 0.684905)
-bones/2/rotation = Quaternion(-0.780802, -0.0791366, -0.0289687, 0.61907)
-bones/3/rotation = Quaternion(0.243193, -0.00407106, 0.0203691, 0.969756)
-bones/4/rotation = Quaternion(-0.151136, -0.0161177, 0.0874588, 0.984505)
-bones/5/rotation = Quaternion(-0.788875, 0.127644, 0.0877217, 0.594717)
-bones/6/rotation = Quaternion(0.285483, 0.00402204, -0.0239112, 0.958077)
-bones/7/rotation = Quaternion(-0.171403, 0.00981461, -0.099811, 0.980083)
-bones/8/rotation = Quaternion(0.995065, -0.00948644, -0.000484832, -0.0987724)
-bones/9/rotation = Quaternion(-0.0644628, 2.81656e-07, -6.43096e-09, 0.99792)
-bones/10/rotation = Quaternion(-0.733213, 0.0505537, 0.0390322, 0.676993)
-bones/11/rotation = Quaternion(0.979685, 0.188339, 0.0352407, -0.0592025)
-bones/12/rotation = Quaternion(-0.305027, 0.00676751, -0.024416, 0.952007)
-bones/13/rotation = Quaternion(-0.0471196, -0.122365, 0.214517, 0.967879)
-bones/14/rotation = Quaternion(-0.434575, 0.895009, -0.0717361, 0.070404)
-bones/15/rotation = Quaternion(-0.172143, 0.721074, 0.191825, 0.643135)
-bones/16/rotation = Quaternion(-0.21767, -0.000106927, 0.000375333, 0.976022)
-bones/17/rotation = Quaternion(-0.180791, -1.16457e-06, -3.12885e-07, 0.983522)
-bones/18/rotation = Quaternion(-1.25025e-07, -0.0370248, -2.09761e-06, 0.999314)
-bones/19/rotation = Quaternion(0.720689, -0.692637, -0.0135034, -0.0260835)
-bones/20/rotation = Quaternion(0.981875, -0.182263, -0.0518707, -0.00331453)
-bones/21/rotation = Quaternion(-0.411687, -0.00647478, 0.0329538, 0.910706)
-bones/22/rotation = Quaternion(0.0625082, 0.0770599, -0.0520045, 0.993705)
-bones/24/rotation = Quaternion(0.434575, 0.895009, -0.071736, -0.0704039)
-bones/25/rotation = Quaternion(-0.172143, -0.721073, -0.191825, 0.643136)
-bones/26/rotation = Quaternion(-0.21767, 0.000106792, -0.000375329, 0.976022)
-bones/27/rotation = Quaternion(-0.18079, 1.14043e-06, 2.90087e-07, 0.983522)
-bones/28/rotation = Quaternion(-1.1153e-07, 0.0112882, 2.15964e-06, 0.999936)
-bones/29/rotation = Quaternion(0.999716, 1.25214e-08, -8.31938e-08, 0.0238422)
-bones/29/scale = Vector3(1, 1, 1)
 
 [node name="AnimationPlayer" parent="Mesh" index="1"]
 autoplay = "freehand_idle"
