@@ -45,7 +45,6 @@ class State:
 
 		current_speed = player.velocity.length()  # aka. magnitude
 
-
 	static func update(delta : float) -> void:
 		process_input()
 		move_direction()
@@ -68,6 +67,7 @@ class Idling extends State:
 		if not player.is_on_floor(): state = Falling
 		elif Input.is_action_just_pressed(&"move_jump"): state = Jumping
 		elif current_speed > MAX_IDLE_SPEED: state = Walking
+
 
 class Jumping extends State:
 	static func update(delta : float) -> void:
