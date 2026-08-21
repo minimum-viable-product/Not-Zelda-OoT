@@ -14,7 +14,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Make Your Game - Action Adventure Series (Godot 4.4)"
+config/name="Not Zelda OoT"
 config/tags=PackedStringArray("playable_workshop")
 run/main_scene="uid://04tr08loe4ha"
 config/features=PackedStringArray("4.4", "GL Compatibility")
