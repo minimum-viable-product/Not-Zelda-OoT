@@ -22,7 +22,7 @@ class State:
 	static var state := Idling
 	static var player : Player
 	static var direction : Vector3
-	static var current_speed : float
+	static var horizontal_speed : float
 	static var lean := 0.0
 	static var timer : SceneTreeTimer
 
@@ -44,7 +44,7 @@ class State:
 			player.velocity.x = move_toward(player.velocity.x, 0, SPEED)
 			player.velocity.z = move_toward(player.velocity.z, 0, SPEED)
 
-		current_speed = player.velocity.length()  # aka. magnitude
+		horizontal_speed = Vector2(player.velocity.x, player.velocity.z).length()  # aka. magnitude
 
 	static func update(delta : float) -> void:
 		process_input()
@@ -59,8 +59,9 @@ class Falling extends State:
 		if not timer: timer = player.get_tree().create_timer(1.0)
 		# Check state
 		if player.is_on_floor():
-			if not timer.time_left: state = Landing; print("fall -> land")
-			else: state = Idling; print("fall -> idle")
+			if not timer.time_left:
+				state = Rolling if horizontal_speed > MAX_WALK_SPEED else Landing
+			else: state = Idling
 			timer = null
 
 
@@ -71,7 +72,7 @@ class Idling extends State:
 		# Check state
 		if not player.is_on_floor(): state = Falling
 		elif Input.is_action_just_pressed(&"move_jump"): state = Jumping
-		elif current_speed > MAX_IDLE_SPEED: state = Walking
+		elif horizontal_speed > MAX_IDLE_SPEED: state = Walking
 
 
 class Jumping extends State:
@@ -93,6 +94,16 @@ class Landing extends State:
 			timer = null
 
 
+class Rolling extends State:
+	static func update(delta : float) -> void:
+		player.animation_tree.set(&"parameters/movement/transition_request", &"roll")
+		if not timer: timer = player.get_tree().create_timer(0.8)
+		# Check state
+		if not timer.time_left:
+			state = Idling
+			timer = null
+
+
 class Running extends State:
 	static func update(delta : float) -> void:
 		player.animation_tree.set(&"parameters/movement/transition_request", &"run")
@@ -103,17 +114,17 @@ class Running extends State:
 		# Check state
 		if not player.is_on_floor(): state = Falling
 		elif Input.is_action_just_pressed(&"move_jump"): state = Jumping
-		elif current_speed <= MAX_WALK_SPEED: state = Walking
+		elif horizontal_speed <= MAX_WALK_SPEED: state = Walking
 
 
 class Walking extends State:
 	static func update(delta : float) -> void:
 		player.animation_tree.set(&"parameters/movement/transition_request", &"walk")
-		var walk_speed := lerpf(0.19, 1.75, current_speed / MAX_WALK_SPEED)
+		var walk_speed := lerpf(0.19, 1.75, horizontal_speed / MAX_WALK_SPEED)
 		player.animation_tree.set(&"parameters/walk_speed/scale", walk_speed)
 		move_direction()
 		# Check state
 		if not player.is_on_floor(): state = Falling
 		elif Input.is_action_just_pressed(&"move_jump"): state = Jumping
-		elif current_speed > MAX_WALK_SPEED: state = Running
-		elif current_speed <= MAX_IDLE_SPEED: state = Idling
+		elif horizontal_speed > MAX_WALK_SPEED: state = Running
+		elif horizontal_speed <= MAX_IDLE_SPEED: state = Idling

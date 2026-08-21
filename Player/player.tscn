@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://b3k2naauf4nj3"]
+[gd_scene load_steps=19 format=3 uid="uid://b3k2naauf4nj3"]
 
 [ext_resource type="Script" uid="uid://0gviwbqkelp3" path="res://Player/player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://idtdp2v2xh26" path="res://Player/spring_arm_3d.gd" id="2_i3pqv"]
@@ -46,6 +46,13 @@ input_4/name = "land"
 input_4/auto_advance = false
 input_4/break_loop_at_end = false
 input_4/reset = true
+input_5/name = "roll"
+input_5/auto_advance = false
+input_5/break_loop_at_end = false
+input_5/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_k53q1"]
+animation = &"landing_roll"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hqtel"]
 animation = &"freehand_run"
@@ -58,7 +65,7 @@ animation = &"freehand_walk"
 [sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_i3pqv"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_i3pqv"]
-graph_offset = Vector2(-310.549, 181.932)
+graph_offset = Vector2(-331.64, -10.6847)
 nodes/fall/node = SubResource("AnimationNodeAnimation_sweqy")
 nodes/fall/position = Vector2(-220, 240)
 nodes/idle/node = SubResource("AnimationNodeAnimation_i3pqv")
@@ -70,8 +77,10 @@ nodes/lean_left/position = Vector2(-220, 560)
 nodes/lean_right/node = SubResource("AnimationNodeAnimation_dw050")
 nodes/lean_right/position = Vector2(-220, 880)
 nodes/movement/node = SubResource("AnimationNodeTransition_1jxqw")
-nodes/movement/position = Vector2(380, 280)
-nodes/output/position = Vector2(600, 300)
+nodes/movement/position = Vector2(480, 360)
+nodes/output/position = Vector2(660, 340)
+nodes/roll/node = SubResource("AnimationNodeAnimation_k53q1")
+nodes/roll/position = Vector2(200, 880)
 nodes/run/node = SubResource("AnimationNodeAnimation_hqtel")
 nodes/run/position = Vector2(-220, 720)
 nodes/run_lean/node = SubResource("AnimationNodeAdd3_gwnis")
@@ -80,7 +89,7 @@ nodes/walk/node = SubResource("AnimationNodeAnimation_2hs0m")
 nodes/walk/position = Vector2(-220, 400)
 nodes/walk_speed/node = SubResource("AnimationNodeTimeScale_i3pqv")
 nodes/walk_speed/position = Vector2(60, 420)
-node_connections = [&"movement", 0, &"idle", &"movement", 1, &"fall", &"movement", 2, &"walk_speed", &"movement", 3, &"run_lean", &"movement", 4, &"land", &"output", 0, &"movement", &"run_lean", 0, &"lean_left", &"run_lean", 1, &"run", &"run_lean", 2, &"lean_right", &"walk_speed", 0, &"walk"]
+node_connections = [&"movement", 0, &"idle", &"movement", 1, &"fall", &"movement", 2, &"walk_speed", &"movement", 3, &"run_lean", &"movement", 4, &"land", &"movement", 5, &"roll", &"output", 0, &"movement", &"run_lean", 0, &"lean_left", &"run_lean", 1, &"run", &"run_lean", 2, &"lean_right", &"walk_speed", 0, &"walk"]
 
 [node name="Player" type="CharacterBody3D"]
 floor_snap_length = 0.25
@@ -106,7 +115,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.3, 3.4)
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
 
 [node name="AnimationPlayer" parent="Mesh" index="1"]
-autoplay = "freehand_idle"
+autoplay = "RESET"
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
 root_node = NodePath("../Mesh")
