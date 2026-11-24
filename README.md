@@ -19,5 +19,7 @@
 
 * [Action/Adventure Game Series](https://www.youtube.com/playlist?list=PLqc8_xgj1YwOzMo5slXfR3wXxYRxgnwun) - Playable Workshop
 * [ps1 character creation and animation](https://www.youtube.com/playlist?list=PLn3ukorJv4vuElMnRXKXos4yJZpfTYNLP) - Grant Abbitt (Gabbitt)
-* [Low Poly Character Tutorial](https://www.youtube.com/playlist?list=PLmFxPM0cYtOd9GESs6gYr36dYSSCMeSY4) - TomGrave3D
+* TomGrave3D
+  * [Low Poly Character Tutorial](https://www.youtube.com/playlist?list=PLmFxPM0cYtOd9GESs6gYr36dYSSCMeSY4)
+  * [Low Poly Goblin (Timelapse)](https://youtu.be/FWpa14P6zgU)
 * [Create a 2D RPG in Godot 4](https://www.youtube.com/playlist?list=PLZ-54sd-DMALABr_k6VpMnut_11q2oJmv) - Game Development Center
